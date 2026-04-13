@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио — Нурасилова М.К.</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@300;400;600;700;900&display=swap');
+
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: #111827;
+            --accent: #00d4ff;
+            --accent2: #7c3aed;
+            --accent3: #10b981;
+            --accent4: #f59e0b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --glow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text); overflow-x: hidden; }
+
+        /* ===== МАТРИЦАЛЫҚ ФОН ===== */
+        #matrix-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; opacity: 0.06; pointer-events: none;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 14, 23, 0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); padding: 0 2rem;
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between; height: 64px;
+        }
+        nav .logo {
+            font-family: 'Fira Code', monospace; font-weight: 700;
+            font-size: 1.2rem; color: var(--accent);
+        }
+        nav .logo span { color: var(--accent2); }
+        nav ul { list-style: none; display: flex; gap: 0.5rem; }
+        nav ul li a {
+            color: var(--text-muted); text-decoration: none; padding: 0.5rem 1rem;
+            border-radius: 8px; font-size: 0.9rem; transition: all 0.3s;
+        }
+        nav ul li a:hover { color: var(--accent); background: rgba(0, 212, 255, 0.1); }
+        .menu-toggle {
+            display: none; background: none; border: none;
+            color: var(--text); font-size: 1.5rem; cursor: pointer;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            position: relative; z-index: 1; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 2rem 4rem;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+        .hero-content { max-width: 800px; }
+        .hero-avatar {
+            width: 180px; height: 180px; border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            padding: 4px;
+            box-shadow: var(--glow), 0 0 60px rgba(124, 58, 237, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-avatar .avatar-inner {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: var(--bg-dark); display: flex; align-items: center;
+            justify-content: center; font-size: 4rem;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero .subtitle {
+            font-family: 'Fira Code', monospace; font-size: 1.1rem;
+            color: var(--accent3); margin-bottom: 1rem;
+        }
+        .hero .tagline {
+            font-size: 1.15rem; color: var(--text-muted);
+            max-width: 600px; margin: 0 auto 2rem; line-height: 1.7;
+        }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.8rem; border-radius: 12px; text-decoration: none;
+            font-weight: 600; font-size: 0.95rem; transition: all 0.3s;
+            border: none; cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff; box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5); }
+        .btn-outline {
+            background: transparent; color: var(--accent); border: 2px solid var(--accent);
+        }
+        .btn-outline:hover { background: rgba(0, 212, 255, 0.1); transform: translateY(-2px); }
+
+        /* ===== СЕКЦИЯЛАР ===== */
+        section {
+            position: relative; z-index: 1; max-width: 1200px;
+            margin: 0 auto; padding: 5rem 2rem;
+        }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .section-header h2 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-header p { color: var(--text-muted); font-size: 1.05rem; }
+        .code-label {
+            font-family: 'Fira Code', monospace; font-size: 0.85rem;
+            color: var(--accent); margin-bottom: 0.5rem;
+        }
+        .glow-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+            margin: 0 auto; max-width: 400px; margin-bottom: 1rem;
+        }
+
+        /* ===== МЕН ТУРАЛЫ ===== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .about-info { display: flex; flex-direction: column; gap: 1.2rem; }
+        .info-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .info-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+        .info-icon.blue { background: rgba(0, 212, 255, 0.15); }
+        .info-icon.purple { background: rgba(124, 58, 237, 0.15); }
+        .info-icon.green { background: rgba(16, 185, 129, 0.15); }
+        .info-icon.amber { background: rgba(245, 158, 11, 0.15); }
+        .info-item .info-text h4 {
+            font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-bottom: 0.2rem;
+        }
+        .info-item .info-text p { font-weight: 600; font-size: 1rem; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.5rem; text-align: center; transition: all 0.3s;
+        }
+        .stat-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+        .stat-number {
+            font-size: 2.5rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        /* ===== ЖЕТІСТІКТЕР ===== */
+        .achievements-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;
+        }
+        .achievement-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.8rem;
+            display: flex; gap: 1.2rem; transition: all 0.3s;
+            cursor: pointer; position: relative; overflow: hidden;
+        }
+        .achievement-card::before {
+            content: '🔍 Дипломды көру үшін басыңыз';
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 0, 0, 0.85); color: var(--accent);
+            padding: 0.6rem 1.2rem; border-radius: 10px;
+            font-size: 0.85rem; font-weight: 600;
+            opacity: 0; transition: all 0.3s; pointer-events: none;
+            backdrop-filter: blur(5px); white-space: nowrap; z-index: 5;
+        }
+        .achievement-card:hover::before {
+            opacity: 1; transform: translate(-50%, -50%) scale(1);
+        }
+        .achievement-card:hover {
+            border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-3px);
+        }
+        .achievement-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+        }
+        .achievement-icon.gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .achievement-icon.silver { background: linear-gradient(135deg, #94a3b8, #64748b); }
+        .achievement-icon.bronze { background: linear-gradient(135deg, #b45309, #92400e); }
+        .achievement-icon.diamond { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+        .achievement-text h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .achievement-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+        .achievement-year {
+            display: inline-block; font-family: 'Fira Code', monospace;
+            font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 6px;
+            background: rgba(0, 212, 255, 0.1); color: var(--accent); margin-top: 0.5rem;
+        }
+
+        /* ===== МОДАЛЬДЫ ТЕРЕЗЕ ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            z-index: 10000; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 20px; max-width: 900px; width: 90%; max-height: 90vh;
+            overflow-y: auto; position: relative;
+            transform: scale(0.8) translateY(30px);
+            transition: transform 0.4s ease;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), var(--glow);
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1rem; z-index: 100;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171; font-size: 1.5rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.4); transform: rotate(90deg);
+        }
+        .modal-header {
+            padding: 2rem 2rem 1rem; border-bottom: 1px solid var(--border);
+        }
+        .modal-header h3 {
+            font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .modal-header p {
+            color: var(--text-muted); font-size: 0.9rem;
+        }
+        .modal-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+        .modal-diploma-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .modal-diploma-item {
+            position: relative; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--border); cursor: pointer;
+            transition: all 0.3s; aspect-ratio: 4/3; background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));
+        }
+        .modal-diploma-item:hover {
+            border-color: var(--accent); box-shadow: var(--glow); transform: scale(1.03);
+        }
+        .modal-diploma-item img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .modal-diploma-item .diploma-placeholder {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1));
+        }
+        .modal-diploma-item .diploma-placeholder span {
+            font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;
+        }
+        .modal-diploma-item .diploma-label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 1.5rem 0.8rem 0.6rem;
+            font-size: 0.8rem; color: #fff; font-weight: 600;
+        }
+
+        /* Толық экран */
+        .diploma-fullscreen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); z-index: 11000;
+            display: none; align-items: center; justify-content: center;
+            cursor: zoom-out;
+        }
+        .diploma-fullscreen.active { display: flex; }
+        .diploma-fullscreen img {
+            max-width: 90%; max-height: 90vh; object-fit: contain;
+            border-radius: 8px; box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+        }
+        .diploma-fullscreen .fs-close {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-size: 1.8rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .diploma-fullscreen .fs-close:hover { background: rgba(239, 68, 68, 0.4); }
+        .diploma-fullscreen .nav-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-size: 1.5rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .diploma-fullscreen .nav-arrow:hover { background: rgba(0, 212, 255, 0.3); }
+        .diploma-fullscreen .nav-prev { left: 1rem; }
+        .diploma-fullscreen .nav-next { right: 1rem; }
+        .diploma-fullscreen .counter {
+            position: absolute; bottom: 1.5rem; left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Fira Code', monospace; font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== ГРАФИКТЕР ===== */
+        .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .chart-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 2rem;
+        }
+        .chart-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .chart-card .chart-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .chart-card canvas { max-height: 300px; }
+        .chart-card.full-width { grid-column: 1 / -1; }
+
+        /* ===== КЕСТЕ ===== */
+        .monitoring-table-wrapper { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+        .monitoring-table { width: 100%; border-collapse: collapse; background: var(--bg-card); }
+        .monitoring-table th {
+            background: rgba(0, 212, 255, 0.08); padding: 1rem 1.2rem; text-align: left;
+            font-size: 0.85rem; font-weight: 600; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+        }
+        .monitoring-table td { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        .monitoring-table tr:last-child td { border-bottom: none; }
+        .monitoring-table tr:hover td { background: rgba(0, 212, 255, 0.03); }
+        .badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; }
+        .badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .badge-blue { background: rgba(0, 212, 255, 0.15); color: #00d4ff; }
+        .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .trend-up { color: #34d399; }
+
+        /* ===== ДАҒДЫЛАР ===== */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .skill-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.8rem; transition: all 0.3s;
+        }
+        .skill-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+        .skill-card h3 { font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-bar-bg { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 0.8rem; }
+        .skill-bar-fill { height: 100%; border-radius: 4px; transition: width 1.5s ease; }
+        .skill-bar-fill.blue { background: linear-gradient(90deg, var(--accent), #0ea5e9); }
+        .skill-bar-fill.purple { background: linear-gradient(90deg, var(--accent2), #a78bfa); }
+        .skill-bar-fill.green { background: linear-gradient(90deg, var(--accent3), #6ee7b7); }
+        .skill-bar-fill.amber { background: linear-gradient(90deg, var(--accent4), #fcd34d); }
+        .skill-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+
+        /* ===== ТЕРМИНАЛ ===== */
+        .terminal-block {
+            background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; font-family: 'Fira Code', monospace; font-size: 0.85rem;
+            line-height: 1.8; margin-top: 1.5rem;
+        }
+        .terminal-block .prompt { color: var(--accent3); }
+        .terminal-block .command { color: var(--text); }
+        .terminal-block .output { color: var(--text-muted); }
+        .terminal-block .string { color: var(--accent4); }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            position: relative; z-index: 1; border-top: 1px solid var(--border);
+            padding: 3rem 2rem; text-align: center;
+        }
+        footer .footer-content { max-width: 1200px; margin: 0 auto; }
+        footer p { color: var(--text-muted); font-size: 0.9rem; }
+        footer .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+        footer .footer-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;
+        }
+        footer .footer-links a:hover { color: var(--accent); }
+        .footer-code { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--accent); margin-top: 1rem; }
+
+        /* ===== АНИМАЦИЯЛАР ===== */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== АДАПТИВТІЛІК ===== */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; position: absolute; top: 64px; left: 0; right: 0;
+                background: rgba(10, 14, 23, 0.95); backdrop-filter: blur(20px);
+                flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border);
+            }
+            nav ul.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .achievements-grid { grid-template-columns: 1fr; }
+            .about-stats { grid-template-columns: 1fr 1fr; }
+            .modal-content { width: 95%; }
+            .modal-diploma-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== СКРОЛЛБАР ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix-bg"></canvas>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">&lt;М.К. /<span>&gt;</span></div>
+        <button class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')">☰</button>
+        <ul>
+            <li><a href="#about">Мен туралы</a></li>
+            <li><a href="#achievements">Жетістіктер</a></li>
+            <li><a href="#students">Оқушылар</a></li>
+            <li><a href="#monitoring">Мониторинг</a></li>
+            <li><a href="#skills">Дағдылар</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-avatar"><div class="avatar-inner">👩‍💻</div></div>
+        <h1>Нурасилова Мадина Курмангазыевна</h1>
+        <p class="subtitle">> информатика_пәні_мұғалімі.init()</p>
+        <p class="tagline">Оқушыларды бағдарламалау негіздеріне, алгоритмдік ойлауға және цифрлық сауаттылыққа баулимын. Әр баланың болашақ технологияларды жасаушыға айнала алатынына сенемін.</p>
+        <div class="hero-buttons">
+            <a href="#achievements" class="btn btn-primary">🏆 Жетістіктер</a>
+            <a href="#monitoring" class="btn btn-outline">📊 Сапа көрсеткіштері</a>
+        </div>
+    </div>
+</section>
+
+<!-- Мен туралы -->
+<section id="about">
+    <div class="section-header fade-in">
+        <p class="code-label">// 01. Мен туралы</p>
+        <h2>Мұғаліммен <span class="highlight">танысу</span></h2>
+        <div class="glow-line"></div>
+    </div>
+    <div class="about-grid fade-in">
+        <div class="about-info">
+            <div class="info-item">
+                <div class="info-icon blue">👤</div>
+                <div class="info-text"><h4>Аты-жөні</h4><p>Нурасилова Мадина Курмангазыевна</p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon purple">📚</div>
+                <div class="info-text"><h4>Пәні</h4><p>Информатика және цифрлық сауаттылық</p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon green">🎓</div>
+                <div class="info-text"><h4>Білімі</h4><p>Жоғары педагогикалық</p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon amber">📋</div>
+                <div class="info-text"><h4>Санаты</h4><p>Педагог-модератор</p></div>
+            </div>
+            <div class="terminal-block">
+                <span class="prompt">$</span> <span class="command">cat mugallym_profil.json</span><br>
+                {<br>
+                &nbsp;&nbsp;<span class="string">"аты"</span>: <span class="output">"Нурасилова Мадина К."</span>,<br>
+                &nbsp;&nbsp;<span class="string">"қызметі"</span>: <span class="output">"Информатика мұғалімі"</span>,<br>
+                &nbsp;&nbsp;<span class="string">"мақсаты"</span>: <span class="output">"Технология арқылы шабыттандыру"</span><br>
+                }
+            </div>
+        </div>
+        <div class="about-stats">
+            <div class="stat-card">
+                <div class="stat-number" data-target="7">0</div>
+                <div class="stat-label">Жылдық тәжірибе</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Түлектер</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="20">0</div>
+                <div class="stat-label">Олимпиада жүлдегерлері</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="80">0</div>
+                <div class="stat-label">% Білім сапасы</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Мұғалім жетістіктері -->
+<section id="achievements">
+    <div class="section-header fade-in">
+        <p class="code-label">// 02. Мұғалім жетістіктері</p>
+        <h2>Кәсіби <span class="highlight">марапаттар</span></h2>
+        <div class="glow-line"></div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">📸 Дипломды көру үшін карточканы басыңыз</p>
+    </div>
+    <div class="achievements-grid fade-in" id="teacher-achievements"></div>
+</section>
+
+<!-- Оқушылар жетістіктері -->
+<section id="students">
+    <div class="section-header fade-in">
+        <p class="code-label">// 03. Оқушылар жетістіктері</p>
+        <h2>Оқушыларымның <span class="highlight">жетістіктері</span></h2>
+        <div class="glow-line"></div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">📸 Дипломды көру үшін карточканы басыңыз</p>
+    </div>
+    <div class="achievements-grid fade-in" id="student-achievements"></div>
+</section>
+
+<!-- МОДАЛЬДЫ ТЕРЕЗЕ -->
+<div class="modal-overlay" id="diplomaModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-header">
+            <h3 id="modalTitle">Дипломдар мен сертификаттар</h3>
+            <p id="modalDesc">Үлкейту үшін суретті басыңыз</p>
+        </div>
+        <div class="modal-body">
+            <div class="modal-diploma-grid" id="modalDiplomaGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ТОЛЫҚ ЭКРАН -->
+<div class="diploma-fullscreen" id="diplomaFullscreen">
+    <button class="fs-close" onclick="closeFullscreen()">✕</button>
+    <button class="nav-arrow nav-prev" onclick="navDiploma(-1)">‹</button>
+    <img id="fullscreenImage" src="" alt="Диплом">
+    <button class="nav-arrow nav-next" onclick="navDiploma(1)">›</button>
+    <div class="counter" id="fullscreenCounter"></div>
+</div>
+
+<!-- Мониторинг -->
+<section id="monitoring">
+    <div class="section-header fade-in">
+        <p class="code-label">// 04. Білім сапасы мониторингі</p>
+        <h2>Үлгерім <span class="highlight">динамикасы</span></h2>
+        <div class="glow-line"></div>
+    </div>
+    <div class="charts-grid fade-in">
+        <div class="chart-card">
+            <h3>📈 Жылдар бойынша білім сапасы</h3>
+            <p class="chart-desc">Оқу жылдары қорытындысы бойынша үлгерім мен сапа көрсеткіші</p>
+            <canvas id="qualityChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>📊 Сыныптар бойынша орташа балл</h3>
+            <p class="chart-desc">Ағымдағы оқу жылының орташа көрсеткіші</p>
+            <canvas id="avgScoreChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>🎯 Бағалардың үлесі</h3>
+            <p class="chart-desc">Тоқсан қорытындысы бойынша бағалардың арақатынасы</p>
+            <canvas id="gradesChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>📉 Бақылау жұмыстарының нәтижелері</h3>
+            <p class="chart-desc">Жыл ішіндегі бақылау жұмыстарының орташа баллы</p>
+            <canvas id="testsChart"></canvas>
+        </div>
+    </div>
+    <div style="margin-top: 3rem;" class="fade-in">
+        <h3 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.3rem;">📋 Мониторингтің жиынтық кестесі</h3>
+        <div class="monitoring-table-wrapper">
+            <table class="monitoring-table">
+                <thead>
+                    <tr>
+                        <th>Сынып</th><th>Оқушы саны</th><th>Үлгерім</th>
+                        <th>Білім сапасы</th><th>Орташа балл</th><th>Динамика</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>2 сынып</strong></td><td>15</td><td><span class="badge badge-green">100%</span></td><td><span class="badge badge-green">100%</span></td><td><strong>5.0</strong></td><td><span class="trend-up">▲ +%</span></td></tr>
+                    <tr><td><strong>3 сынып</strong></td><td>15</td><td><span class="badge badge-green">100%</span></td><td><span class="badge badge-blue">100%</span></td><td><strong>5.0</strong></td><td><span class="trend-up">▲ +%</span></td></tr>
+                    <tr><td><strong>6 сынып</strong></td><td>16</td><td><span class="badge badge-green">97%</span></td><td><span class="badge badge-blue">82%</span></td><td><strong>4.5</strong></td><td><span class="trend-up">▲ +2%</span></td></tr>
+                    <tr><td><strong>6 класс</strong></td><td>16</td><td><span class="badge badge-green">100%</span></td><td><span class="badge badge-green">91%</span></td><td><strong>4.7</strong></td><td><span class="trend-up">▲ +4%</span></td></tr>
+                    <tr><td><strong>7 класс</strong></td><td>15</td><td><span class="badge badge-green">100%</span></td><td><span class="badge badge-green">80%</span></td><td><strong>4.5</strong></td><td><span class="trend-up">▲ +4%</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Дағдылар -->
+<section id="skills">
+    <div class="section-header fade-in">
+        <p class="code-label">// 05. Кәсіби дағдылар</p>
+        <h2>Техникалық <span class="highlight">стек</span></h2>
+        <div class="glow-line"></div>
+    </div>
+    <div class="skills-grid fade-in">
+        <div class="skill-card"><h3>🐍 Python</h3><div class="skill-bar-bg"><div class="skill-bar-fill blue" style="width: 0%" data-width="75%"></div></div><div class="skill-label"><span>Орташа</span><span>75%</span></div></div>
+        <div class="skill-card"><h3>🌐 HTML / CSS / JS</h3><div class="skill-bar-bg"><div class="skill-bar-fill purple" style="width: 0%" data-width="90%"></div></div><div class="skill-label"><span>Жоғары деңгей</span><span>90%</span></div></div>
+        <div class="skill-card"><h3>🧩 Scratch</h3><div class="skill-bar-bg"><div class="skill-bar-fill green" style="width: 0%" data-width="98%"></div></div><div class="skill-label"><span>Жоғары деңгей+</span><span>98%</span></div></div>
+        <div class="skill-card"><h3>📊 Excel / Google Sheets</h3><div class="skill-bar-bg"><div class="skill-bar-fill amber" style="width: 0%" data-width="92%"></div></div><div class="skill-label"><span>Жоғары деңгей</span><span>92%</span></div></div>
+        <div class="skill-card"><h3>🤖 Робототехника</h3><div class="skill-bar-bg"><div class="skill-bar-fill blue" style="width: 0%" data-width="80%"></div></div><div class="skill-label"><span>Орташа+</span><span>80%</span></div></div>
+        <div class="skill-card"><h3>🎬 Бейне монтаж</h3><div class="skill-bar-bg"><div class="skill-bar-fill purple" style="width: 0%" data-width="98%"></div></div><div class="skill-label"><span>Жоғары деңгей+</span><span>98%</span></div></div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-links">
+            <a href="#about">Мен туралы</a><a href="#achievements">Жетістіктер</a><a href="#monitoring">Мониторинг</a><a href="#skills">Дағдылар</a>
+        </div>
+        <p>© 2025–2026 Нурасилова Мадина Курмангазыевна | Информатика мұғалімінің портфолиосы</p>
+        <p class="footer-code">&lt;/portfolyo&gt; <!-- Көңіл бөлгеніңізге рақмет! --></p>
+    </div>
+</footer>
+
+<script>
+    // ===== ДЕРЕКТЕР =====
+    const teacherAchievements = [
+        { icon: 'diamond', emoji: '🏅', title: '"Шебер педагог"', desc: 'Республикалық шебер педагог олимпиадасының жеңімпазы', year: '2025', diplomas: [{ label: 'Жеңімпаз дипломы', src: 'diplomas/best-teacher-2024.jpeg' }] },
+        { icon: 'gold', emoji: '🥇', title: '««Жетісу облысы білім басқармасының талдықорған қаласы бойынша білім бөлімі» мемлекеттік мекемесінің Құрмет грамотасы', desc: 'Талдықорған қаласының білім беру саласына қосқан үлесі үшін', year: '2025', diplomas: [{ label: 'Құрмет грамотасы', src: 'diplomas/honorary-certificate.jpg' }] },
+        { icon: 'gold', emoji: '🎖️', title: '«Ustaz tilegi» peспубликалық ғылыми – әдістемелік орталығы ұйымдастырған республикалық олимпиада', desc: 'Республикалық Зияткерлік олимпиадасының жеңімпазы  ', year: '2025', diplomas: [{ label: 'Python сертификаты', src: 'diplomas/python-cert.jpg' }, { label: 'Scratch сертификаты', src: 'diplomas/scratch-cert.jpg' }] },
+        { icon: 'silver', emoji: '📝', title: 'Әдістемелік материалдар жарияланымдары', desc: 'Авторлық әдістемелік жазбалар педагогикалық басылымдарда жарияланды', year: '2022', diplomas: [{ label: 'Жарияланым куәлігі', src: 'diplomas/publication-cert.jpg' }] },
+        { icon: 'gold', emoji: '🌐', title: 'Іс-тәжірибе тарату', desc: 'Қалалық тәжірибе алмасу семинарында өз тәжірибесімен бөліскені үшін', year: '2025–қ.у.', diplomas: [{ label: 'Алғыс хат', src: 'diplomas/it-club-cert.jpg' }, { label: 'Сертификат', src: 'diplomas/it-club-photo.jpg' }] },
+        { icon: 'bronze', emoji: '🎓', title: 'Біліктілікті арттыру', desc: 'Цифрлық білім беру технологиялары және STEAM бойынша курстар', year: '2024', diplomas: [{ label: 'Куәлік', src: 'diplomas/qualification-cert.jpg' }, { label: 'STEM сертификаты', src: 'diplomas/stem-cert.jpg' }] }
+    ];
+
+    const studentAchievements = [
+        { icon: 'gold', emoji: '🥇', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Bebras информатика бойынша ойын-конкурсы', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/olympiad-1st.jpg' }, { label: 'Диплом', src: 'diplomas/olympiad-photo.jpg' }, { label: 'Диплом', src: 'diplomas/olympiad-photo1.jpg' }] },
+        { icon: 'gold', emoji: '🏆', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Жалпы білім беретін мектептерге арналған «Ақбота» зияткерлік олимпиадасы', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/hackathon-diploma.jpeg' }] },
+        { icon: 'silver', emoji: '🥈', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Жалпы білім беретін мектептерге арналған «Ақбота» зияткерлік олимпиадасы', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/robotics-2nd.jpg' }] },
+        { icon: 'gold', emoji: '🎯', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Жалпы білім беретін мектептерге арналған «Ақбота» зияткерлік олимпиадасы', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/ent-results.jpg' }, { label: 'Диплом', src: 'diplomas/ent-thanks.jpg' }] },
+        { icon: 'diamond', emoji: '💻', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Жалпы білім беретін мектептерге арналған «Ақбота» зияткерлік олимпиадасыр', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/webdesign-diploma.jpg' }] },
+        { icon: 'gold', emoji: '⭐', title: 'Қазақстан Республикасы оқу-ағарту министірлігінің  «Дарын» республикалық ғылыми-практикалық орталығы', desc: 'Жалпы білім беретін мектептерге арналған «Ақбота» зияткерлік олимпиадасы', year: '2025', diplomas: [{ label: 'Диплом', src: 'diplomas/grant-cert.jpg' }] }
+    ];
+
+    // ===== КАРТОЧКАЛАРДЫ ГЕНЕРАЦИЯЛАУ =====
+    function renderAchievements(data, containerId) {
+        var container = document.getElementById(containerId);
+        container.innerHTML = '';
+        data.forEach(function(item, index) {
+            var card = document.createElement('div');
+            card.className = 'achievement-card';
+            card.innerHTML =
+                '<div class="achievement-icon ' + item.icon + '">' + item.emoji + '</div>' +
+                '<div class="achievement-text">' +
+                    '<h3>' + item.title + '</h3>' +
+                    '<p>' + item.desc + '</p>' +
+                    '<span class="achievement-year">' + item.year + '</span>' +
+                '</div>';
+            (function(idx) {
+                card.addEventListener('click', function() { openModal(data, idx); });
+            })(index);
+            container.appendChild(card);
+        });
+    }
+
+    renderAchievements(teacherAchievements, 'teacher-achievements');
+    renderAchievements(studentAchievements, 'student-achievements');
+
+    // ===== МОДАЛЬДЫ ТЕРЕЗЕ =====
+    var currentDiplomas = [];
+    var currentFullscreenIndex = 0;
+
+    function openModal(data, index) {
+        currentDiplomas = data[index].diplomas;
+        document.getElementById('modalTitle').textContent = data[index].title;
+        document.getElementById('modalDesc').textContent = data[index].desc + ' — Үлкейту үшін суретті басыңыз';
+
+        var grid = document.getElementById('modalDiplomaGrid');
+        grid.innerHTML = '';
+
+        currentDiplomas.forEach(function(diploma) {
+            var item = document.createElement('div');
+            item.className = 'modal-diploma-item';
+            item.onclick = function(e) {
+                e.stopPropagation();
+                currentFullscreenIndex = 0;
+                for (var i = 0; i < currentDiplomas.length; i++) {
+                    if (currentDiplomas[i].label === diploma.label) { currentFullscreenIndex = i; break; }
+                }
+                openFullscreen();
+            };
+
+            if (diploma.src) {
+                var img = document.createElement('img');
+                img.src = diploma.src;
+                img.alt = diploma.label;
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    var ph = this.parentElement.querySelector('.diploma-placeholder');
+                    if (ph) ph.style.display = 'flex';
+                };
+                item.appendChild(img);
+            }
+
+            var ph = document.createElement('div');
+            ph.className = 'diploma-placeholder';
+            ph.style.display = diploma.src ? 'none' : 'flex';
+            ph.innerHTML = '📜<span>' + diploma.label + '</span>';
+            item.appendChild(ph);
+
+            var label = document.createElement('div');
+            label.className = 'diploma-label';
+            label.textContent = diploma.label;
+            item.appendChild(label);
+
+            grid.appendChild(item);
+        });
+
+        var modal = document.getElementById('diplomaModal');
+        modal.style.display = 'flex';
+        setTimeout(function() { modal.classList.add('active'); }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        var modal = document.getElementById('diplomaModal');
+        modal.classList.remove('active');
+        setTimeout(function() { modal.style.display = 'none'; }, 400);
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('diplomaModal').addEventListener('click', function(e) {
+        if (e.target === e.currentTarget) closeModal();
+    });
+
+    // ===== ТОЛЫҚ ЭКРАН =====
+    function openFullscreen() {
+        updateFullscreen();
+        document.getElementById('diplomaFullscreen').classList.add('active');
+    }
+
+    function closeFullscreen() {
+        document.getElementById('diplomaFullscreen').classList.remove('active');
+    }
+
+    function navDiploma(direction) {
+        currentFullscreenIndex += direction;
+        if (currentFullscreenIndex < 0) currentFullscreenIndex = currentDiplomas.length - 1;
+        if (currentFullscreenIndex >= currentDiplomas.length) currentFullscreenIndex = 0;
+        updateFullscreen();
+    }
+
+    function updateFullscreen() {
+        var diploma = currentDiplomas[currentFullscreenIndex];
+        document.getElementById('fullscreenImage').src = diploma.src || '';
+        document.getElementById('fullscreenImage').alt = diploma.label;
+        document.getElementById('fullscreenCounter').textContent = (currentFullscreenIndex + 1) + ' / ' + currentDiplomas.length + ' — ' + diploma.label;
+    }
+
+    document.getElementById('diplomaFullscreen').addEventListener('click', function(e) {
+        if (e.target === e.currentTarget) closeFullscreen();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        var fs = document.getElementById('diplomaFullscreen');
+        var modal = document.getElementById('diplomaModal');
+        if (fs.classList.contains('active')) {
+            if (e.key === 'Escape') closeFullscreen();
+            if (e.key === 'ArrowLeft') navDiploma(-1);
+            if (e.key === 'ArrowRight') navDiploma(1);
+        }
+        if (modal.classList.contains('active')) {
+            if (e.key === 'Escape') closeModal();
+        }
+    });
+
+    // ===== МАТРИЦА =====
+    (function() {
+        var canvas = document.getElementById('matrix-bg');
+        var ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        var chars = '01АБВГДЕЖЗИЙКЛМН{}[]<>/=+;:'.split('');
+        var fs = 14;
+        var columns = Math.floor(canvas.width / fs);
+        var drops = new Array(columns).fill(1);
+        function draw() {
+            ctx.fillStyle = 'rgba(10, 14, 23, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00d4ff';
+            ctx.font = fs + 'px Fira Code, monospace';
+            for (var i = 0; i < drops.length; i++) {
+                ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fs, drops[i] * fs);
+                if (drops[i] * fs > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 50);
+        window.addEventListener('resize', function() {
+            columns = Math.floor(canvas.width / fs);
+            drops = new Array(columns).fill(1);
+        });
+    })();
+
+    // ===== АНИМАЦИЯЛАР =====
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                var bars = entry.target.querySelectorAll('.skill-bar-fill');
+                bars.forEach(function(bar) { bar.style.width = bar.dataset.width; });
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+    // ===== САНДАР =====
+    var statObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.stat-number').forEach(function(counter) {
+                    var target = parseInt(counter.dataset.target);
+                    var duration = 2000;
+                    var start = performance.now();
+                    function update(now) {
+                        var progress = Math.min((now - start) / duration, 1);
+                        var eased = 1 - Math.pow(1 - progress, 3);
+                        var val = Math.floor(eased * target);
+                        counter.textContent = target === 95 ? val + '%' : val + '+';
+                        if (progress < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                });
+                statObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.about-stats').forEach(function(el) { statObserver.observe(el); });
+
+    // ===== ГРАФИКТЕР =====
+    var cc = { accent: '#00d4ff', purple: '#7c3aed', green: '#10b981', amber: '#f59e0b', red: '#ef4444' };
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    new Chart(document.getElementById('qualityChart'), {
+        type: 'line',
+        data: {
+            labels: ['2019–20', '2020–21', '2021–22', '2024–25', '2025–26'],
+            datasets: [
+                {
+                    label: 'Білім сапасы %',
+                    data: [72, 74, 78, 76, 80],
+                    borderColor: cc.accent,
+                    backgroundColor: 'rgba(0,212,255,0.1)',
+                    fill: true, tension: 0.4,
+                    pointBackgroundColor: cc.accent,
+                    pointRadius: 6, borderWidth: 3
+                },
+                {
+                    label: 'Үлгерім %',
+                    data: [92, 94, 96, 98, 99],
+                    borderColor: cc.green,
+                    backgroundColor: 'rgba(16,185,129,0.05)',
+                    fill: true, tension: 0.4,
+                    pointBackgroundColor: cc.green,
+                    pointRadius: 6, borderWidth: 3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } },
+            scales: { y: { min: 60, max: 100, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { color: 'rgba(255,255,255,0.05)' } } }
+        }
+    });
+
+    new Chart(document.getElementById('avgScoreChart'), {
+        type: 'bar',
+        data: {
+            labels: ['2 сынып', '3 сынып', '6 сынып', '6 класс', '7 класс'],
+            datasets: [{
+                label: 'Орташа балл',
+                data: [5.0, 5.0, 4.5, 4.7, 4.5],
+                backgroundColor: ['rgba(0,212,255,0.7)', 'rgba(124,58,237,0.7)', 'rgba(16,185,129,0.7)', 'rgba(245,158,11,0.7)', 'rgba(0,212,255,0.9)'],
+                borderRadius: 8, borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { min: 3, max: 5, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    new Chart(document.getElementById('gradesChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Өте жақсы (5)', 'Жақсы (4)', 'Қанағаттанарлық (3)', 'Қанағаттанарлықсыз (2)'],
+            datasets: [{
+                data: [45, 38, 15, 2],
+                backgroundColor: [cc.green, cc.accent, cc.amber, cc.red],
+                borderWidth: 0, hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true, cutout: '60%',
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+
+    new Chart(document.getElementById('testsChart'), {
+        type: 'bar',
+        data: {
+            labels: ['БЖБ №1', 'БЖБ №2', 'БЖБ №3', 'БЖБ №4', 'БЖБ №5', 'БЖБ №6'],
+            datasets: [{
+                label: 'Орташа балл',
+                data: [3.8, 4.0, 3.9, 4.2, 4.3, 4.5],
+                backgroundColor: 'rgba(124,58,237,0.6)',
+                borderColor: cc.purple, borderWidth: 2, borderRadius: 6, borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { min: 2, max: 5, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    // ===== НАВИГАЦИЯ =====
+    document.querySelectorAll('nav a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            document.querySelector('nav ul').classList.remove('active');
+        });
+    });
+</script>
+
+</body>
+</html>
